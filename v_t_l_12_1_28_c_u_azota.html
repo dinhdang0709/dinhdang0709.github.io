@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vật lí 12 – Đề 1 (28 câu – Azota)</title>
+<style>
+  :root {
+    --bg: #f3f6fb; --card: #ffffff; --text: #1e293b; --muted: #64748b;
+    --border: #e2e8f0; --primary: #1d4ed8; --primary-hover: #1e40af; --primary-soft: #eff6ff;
+    --success: #16a34a; --success-soft: #f0fdf4; --danger: #dc2626; --danger-soft: #fef2f2;
+    --warn: #d97706; --warn-soft: #fffbeb; --shadow: 0 2px 10px rgba(15,23,42,0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8;
+    --border: #334155; --primary: #3b82f6; --primary-hover: #2563eb; --primary-soft: #1e3a5f;
+    --success: #22c55e; --success-soft: #14532d33; --danger: #ef4444; --danger-soft: #7f1d1d33;
+    --warn: #f59e0b; --warn-soft: #78350f33; --shadow: 0 2px 12px rgba(0,0,0,0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; font-size: 15px; padding-bottom: 48px; }
+  
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;line-height:1.1;font-size:0.92em;}
+.frac>span:first-child{border-bottom:1.3px solid currentColor;padding:0 3px 1px;}
+.frac>span:last-child{padding:1px 3px 0;}
+.over{text-decoration:overline;}
+
+  .topbar { position: sticky; top: 0; z-index: 50; background: var(--card); border-bottom: 1px solid var(--border); box-shadow: 0 1px 6px rgba(15,23,42,0.05); }
+  .topbar-inner { max-width: 1240px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-badge { background: var(--primary); color: #fff; font-weight: 800; font-size: 13px; padding: 6px 10px; border-radius: 8px; }
+  .brand-title { font-size: 15px; font-weight: 700; }
+  .brand-sub { font-size: 12px; color: var(--muted); }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 7px 14px; border-radius: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: 0.15s; }
+  .btn:hover { background: var(--primary-soft); border-color: var(--primary); }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+  .btn-sm { padding: 5px 10px; font-size: 12.5px; }
+  .icon-btn { width: 34px; height: 34px; padding: 0; font-size: 15px; }
+  .layout { max-width: 1240px; margin: 16px auto; padding: 0 16px; display: grid; grid-template-columns: 1fr 305px; gap: 18px; align-items: start; }
+  @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } .sidebar { order: -1; position: static !important; } }
+  .result-banner { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; box-shadow: var(--shadow); display: none; }
+  .result-banner.show { display: block; }
+  .result-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 14px; }
+  .score-main { display: flex; align-items: baseline; gap: 12px; }
+  .score-num { font-size: 40px; font-weight: 800; color: var(--primary); line-height: 1; }
+  .score-meta { font-size: 13px; color: var(--muted); }
+  .result-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+  .stat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .stat-val { font-size: 15px; font-weight: 700; margin-top: 2px; }
+  .quick-key { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .quick-key h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); margin-bottom: 6px; }
+  .key-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+  .key-chip { font-size: 12px; font-weight: 700; padding: 3px 7px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); cursor: pointer; }
+  .key-chip.ok { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+  .key-chip.bad { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+  .key-chip.part { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+  .sec-header { background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #fff; padding: 12px 16px; border-radius: 10px; margin: 18px 0 12px; box-shadow: var(--shadow); }
+  .sec-header:first-child { margin-top: 0; }
+  .sec-header h2 { font-size: 15.5px; font-weight: 700; }
+  .sec-header p { font-size: 12.5px; opacity: 0.92; margin-top: 2px; }
+  .q-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; box-shadow: var(--shadow); scroll-margin-top: 84px; }
+  .q-card.graded-ok { border-left: 4px solid var(--success); }
+  .q-card.graded-bad { border-left: 4px solid var(--danger); }
+  .q-card.graded-part { border-left: 4px solid var(--warn); }
+  .q-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .q-num { font-size: 13px; font-weight: 800; color: var(--primary); background: var(--primary-soft); padding: 3px 10px; border-radius: 6px; }
+  .q-badge { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+  .q-badge.ok { background: var(--success-soft); color: var(--success); }
+  .q-badge.bad { background: var(--danger-soft); color: var(--danger); }
+  .q-badge.part { background: var(--warn-soft); color: var(--warn); }
+  .q-stem { font-size: 15px; font-weight: 500; margin-bottom: 10px; }
+  .q-svg { background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 6px; margin-bottom: 12px; }
+  .opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .opt-btn { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 1.5px solid var(--border); background: var(--card); color: var(--text); padding: 9px 12px; border-radius: 9px; cursor: pointer; font-size: 14.5px; transition: 0.12s; }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-lbl { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--muted); display: inline-flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 800; flex-shrink: 0; }
+  .opt-btn.selected { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-btn.selected .opt-lbl { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .opt-btn.correct { border-color: var(--success); background: var(--success-soft); }
+  .opt-btn.correct .opt-lbl { background: var(--success); color: #fff; border-color: var(--success); }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .opt-btn.wrong .opt-lbl { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .opt-btn:disabled { cursor: default; }
+  .tf-list { display: grid; gap: 8px; }
+  .tf-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1.5px solid var(--border); border-radius: 9px; padding: 9px 12px; background: var(--card); flex-wrap: wrap; }
+  .tf-row.ok { border-color: var(--success); background: var(--success-soft); }
+  .tf-row.bad { border-color: var(--danger); background: var(--danger-soft); }
+  .tf-text { flex: 1; min-width: 220px; font-size: 14.5px; }
+  .tf-text strong { color: var(--primary); margin-right: 4px; }
+  .tf-btns { display: inline-flex; gap: 6px; flex-shrink: 0; align-items: center; }
+  .tf-btn { padding: 5px 12px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--card); color: var(--text); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .tf-btn:hover:not(:disabled) { border-color: var(--primary); }
+  .tf-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .tf-btn.ans-ok { background: var(--success); color: #fff; border-color: var(--success); }
+  .tf-btn.ans-bad { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .tf-btn:disabled { cursor: default; }
+  .tf-ans-tag { font-size: 11.5px; font-weight: 700; margin-left: 4px; }
+  .short-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .short-input {
+    width: 190px; padding: 9px 12px; font-size: 15px; font-weight: 700;
+    border: 1.5px solid var(--border); border-radius: 9px; background: var(--card); color: var(--text);
+  }
+  .short-input:focus { outline: none; border-color: var(--primary); background: var(--primary-soft); }
+  .short-input.ok { border-color: var(--success); background: var(--success-soft); color: var(--success); }
+  .short-input.bad { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+  .short-ans-hint { font-size: 13px; font-weight: 700; color: var(--success); }
+  .expl-box { margin-top: 12px; padding: 11px 14px; border-radius: 8px; background: var(--bg); border-left: 3px solid var(--primary); font-size: 13.5px; display: none; }
+  .expl-box.show { display: block; }
+  .expl-title { font-weight: 700; color: var(--primary); margin-bottom: 4px; font-size: 13px; }
+  .expl-box p { margin-bottom: 3px; }
+  .sidebar { position: sticky; top: 76px; }
+  .side-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 15px; box-shadow: var(--shadow); }
+  .side-title { font-size: 13.5px; font-weight: 800; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .progress-wrap { margin-bottom: 12px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  .progress-bar { height: 7px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.2s; }
+  .nav-group-label { font-size: 11.5px; font-weight: 700; color: var(--muted); margin: 10px 0 6px; text-transform: uppercase; letter-spacing: 0.4px; }
+  .nav-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+  .nav-dot { height: 30px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer; }
+  .nav-dot:hover { border-color: var(--primary); }
+  .nav-dot.done { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .nav-dot.ok { background: var(--success); color: #fff; border-color: var(--success); }
+  .nav-dot.bad { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .nav-dot.part { background: var(--warn); color: #fff; border-color: var(--warn); }
+  .side-actions { display: grid; gap: 8px; margin-top: 14px; }
+  .filter-bar { display: none; gap: 6px; flex-wrap: wrap; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .filter-bar.show { display: flex; }
+  .filter-btn { flex: 1; font-size: 12px; font-weight: 700; padding: 5px 6px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; }
+  .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-size: 11.5px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .leg-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+  .modal-backdrop.show { display: flex; }
+  .modal { background: var(--card); border: 1px solid var(--border); border-radius: 14px; max-width: 420px; width: 100%; padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.25); }
+  .modal h3 { font-size: 17px; margin-bottom: 8px; }
+  .modal p { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">VL12</div>
+      <div>
+        <div class="brand-title">Vật lí 12 – Đề 1 (Vật lí nhiệt &amp; Khí lí tưởng)</div>
+        <div class="brand-sub">Chuẩn 28 câu – 10,00 điểm Bộ GD&amp;ĐT • Chế độ kiểm tra Azota</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-sm" data-action="new-exam">↻ Làm đề mới (Xáo đề)</button>
+      <button class="btn btn-primary btn-sm" data-action="open-submit" id="btnTopSubmit">Nộp bài</button>
+      <button class="btn icon-btn" data-action="toggle-theme" title="Đổi giao diện Sáng/Tối">◐</button>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="content">
+    <div class="result-banner" id="resultBanner">
+      <div class="result-top">
+        <div class="score-main">
+          <div class="score-num" id="resScore10">0,00</div>
+          <div>
+            <div style="font-weight:700;font-size:15px;">Điểm theo thang Bộ GD&amp;ĐT</div>
+            <div class="score-meta" id="resRawMeta">0,00 / 10,00 điểm</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-sm" data-action="toggle-all-expl">Ẩn/Hiện lời giải</button>
+          <button class="btn btn-success btn-sm" data-action="new-exam">↻ Làm đề mới (Xáo đề)</button>
+        </div>
+      </div>
+      <div class="result-stats" id="resultStats"></div>
+      <div class="quick-key" id="quickKey"></div>
+    </div>
+    <div id="examContainer"></div>
+  </section>
+
+  <aside class="sidebar">
+    <div class="side-card">
+      <div class="side-title"><span>Danh sách câu hỏi</span><span style="color:var(--muted);font-size:12px;">28 câu</span></div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>Đã trả lời</span><span id="progText">0 / 28</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+      </div>
+      <div id="navContainer"></div>
+      <div class="legend" id="navLegend">
+        <span><i class="leg-dot" style="background:var(--bg);border:1px solid var(--border)"></i> Chưa làm</span>
+        <span><i class="leg-dot" style="background:var(--primary)"></i> Đã trả lời</span>
+      </div>
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-action="filter" data-filter="all">Tất cả</button>
+        <button class="filter-btn" data-action="filter" data-filter="wrong">Câu sai</button>
+        <button class="filter-btn" data-action="filter" data-filter="blank">Chưa làm</button>
+      </div>
+      <div class="side-actions">
+        <button class="btn btn-primary" data-action="open-submit" id="btnSideSubmit">Nộp bài kiểm tra</button>
+        <button class="btn" data-action="new-exam">↻ Làm đề mới (Xáo đề)</button>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<div class="modal-backdrop" id="submitModal">
+  <div class="modal">
+    <h3>Xác nhận nộp bài</h3>
+    <p id="submitModalText">Bạn có chắc chắn muốn nộp bài không?</p>
+    <div class="modal-actions">
+      <button class="btn" data-action="close-modal">Tiếp tục làm</button>
+      <button class="btn btn-primary" data-action="confirm-submit">Nộp bài ngay</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const RAW_DATA = {"p1": [{"stem": "Với cùng một chất, quá trình chuyển thể nào sẽ làm giảm lực tương tác giữa các phân tử nhiều nhất?", "options": {"A": "Hóa hơi.", "B": "Đông đặc.", "C": "Nóng chảy.", "D": "Ngưng tụ."}, "answer": "A", "expl": "Quá trình hóa hơi (từ thể lỏng sang thể khí) làm khoảng cách giữa các phân tử tăng lên rất lớn nên lực tương tác giữa chúng giảm nhiều nhất."}, {"stem": "Ở nhiệt độ bao nhiêu trong thang Celsius thì giá trị nhiệt độ bằng một nửa nhiệt độ tuyệt đối của nó?", "options": {"A": "0°C.", "B": "100°C.", "C": "273°C.", "D": "546°C."}, "answer": "C", "expl": "Ta có T = t + 273. Theo đề: t = T/2 ⇒ 2t = t + 273 ⇒ t = 273°C (khi đó T = 546 K)."}, {"stem": "Biết nhiệt dung riêng của sắt là 440 J/kg.K, của đồng là 380 J/kg.K. Phát biểu nào sau đây đúng?", "options": {"A": "Nhiệt lượng cần truyền cho 1 kg sắt để nhiệt độ của nó tăng thêm 1°C là 440 J.", "B": "Nhiệt lượng cần truyền cho 1 kg sắt để nóng chảy hoàn toàn là 440 J.", "C": "Nhiệt lượng cần để làm nóng 1 kg sắt lên thêm 1°C nhỏ hơn nhiệt lượng cần để làm nóng 1 kg đồng lên thêm 1°C.", "D": "Nhiệt lượng cần truyền cho một khối sắt để nhiệt độ của nó tăng thêm 1°C là 440 J."}, "answer": "A", "expl": "Theo định nghĩa nhiệt dung riêng c = Q / (m·Δt): 440 J/kg.K là nhiệt lượng cần truyền cho 1 kg sắt để nhiệt độ tăng thêm 1 K (tương đương 1°C)."}, {"stem": "Nhiệt lượng mà một vật đồng chất thu vào để tăng nhiệt độ thêm 40°C là 17,6 kJ. Bỏ qua sự trao đổi nhiệt với môi trường. Biết khối lượng của vật là 500 g, nhiệt dung riêng của chất làm vật là", "options": {"A": "112,5 J/kg.K.", "B": "460 J/kg.K.", "C": "380 J/kg.K.", "D": "880 J/kg.K."}, "answer": "D", "expl": "Áp dụng Q = m·c·Δt ⇒ c = Q / (m·Δt) = 17 600 / (0,5 × 40) = 880 J/kg.K."}, {"stem": "Trường hợp nào dưới đây làm biến đổi nội năng của vật <b>không phải<\/b> do thực hiện công?", "options": {"A": "Khuấy nước.", "B": "Mài dao.", "C": "Nung đồng trong lò.", "D": "Đóng đinh."}, "answer": "C", "expl": "Nung đồng trong lò là làm biến đổi nội năng bằng cách truyền nhiệt; các trường hợp còn lại đều là thực hiện công."}, {"stem": "Nội dung nào dưới đây <b>không phải<\/b> là tính chất của các phân tử khí?", "options": {"A": "Chuyển động hỗn loạn, không ngừng.", "B": "Nhiệt độ càng cao, các phân tử khí chuyển động càng nhanh.", "C": "Các phân tử khí va chạm vào thành bình gây ra áp suất.", "D": "Chuyển động xung quanh các vị trí cân bằng cố định."}, "answer": "D", "expl": "Dao động quanh vị trí cân bằng cố định là tính chất của phân tử chất rắn, không phải chất khí."}, {"stem": "Hệ thức đúng của áp suất chất khí theo mô hình động học phân tử là", "options": {"A": "<i>p<\/i> = <span class=\"frac\"><span>2<\/span><span>3<\/span><\/span><i>μm<\/i><span class='over'><i>v<\/i><\/span><sup>2<\/sup>.", "B": "<i>p<\/i> = <span class=\"frac\"><span>1<\/span><span>3<\/span><\/span><i>μm<\/i><span class='over'><i>v<\/i><\/span><sup>2<\/sup>.", "C": "<i>p<\/i> = <span class=\"frac\"><span>3<\/span><span>2<\/span><\/span><i>μm<\/i><span class='over'><i>v<\/i><\/span><sup>2<\/sup>.", "D": "<i>p<\/i> = <i>μm<\/i><span class='over'><i>v<\/i><\/span><sup>2<\/sup>."}, "answer": "B", "expl": "Theo mô hình động học phân tử chất khí: p = (1/3)·μ·m·v̄² (trong đó μ là mật độ phân tử)."}, {"stem": "Trong một quá trình biến đổi, nội năng của một khối khí giảm đi 15 J. Nếu trong quá trình đó khối khí nhận vào một nhiệt lượng là 35 J thì khối khí đã", "options": {"A": "sinh công 20 J.", "B": "nhận công 50 J.", "C": "nhận công 20 J.", "D": "sinh công 50 J."}, "answer": "D", "expl": "Theo nguyên lí I nhiệt động lực học: ΔU = Q + A. Với ΔU = −15 J, Q = +35 J ⇒ A = ΔU − Q = −15 − 35 = −50 J. Vì A < 0 nên khối khí đã sinh công 50 J."}, {"stem": "Phát biểu nào sau đây về nội năng là <b>không đúng<\/b>?", "options": {"A": "Nội năng là một dạng năng lượng.", "B": "Nội năng của một vật có thể tăng hoặc giảm.", "C": "Nội năng là nhiệt lượng.", "D": "Nội năng có thể chuyển hoá thành các dạng năng lượng khác."}, "answer": "C", "expl": "Nhiệt lượng là phần nội năng mà vật nhận được hay mất bớt đi trong quá trình truyền nhiệt, không đồng nhất với nội năng."}, {"stem": "Trong hệ tọa độ (<i>p, V<\/i>), đường đẳng nhiệt là", "options": {"A": "đường thẳng vuông góc với trục <i>OV<\/i>.", "B": "đường thẳng vuông góc với trục <i>Op<\/i>.", "C": "đường hyperbol.", "D": "đường thẳng kéo dài đi qua <i>O<\/i>."}, "answer": "C", "expl": "Theo định luật Boyle, p·V = hằng số nên trong hệ tọa độ (p, V), đường đẳng nhiệt là một nhánh của đường hyperbol."}, {"stem": "Nhiệt độ của một lượng khí tăng từ 250 K đến 500 K và áp suất không đổi thì thể tích của khí", "options": {"A": "tăng lên gấp đôi.", "B": "giảm đi một nửa.", "C": "không đổi.", "D": "tăng lên gấp bốn."}, "answer": "A", "expl": "Quá trình đẳng áp (định luật Charles): V/T = hằng số ⇒ V₂/V₁ = T₂/T₁ = 500/250 = 2. Thể tích tăng gấp đôi."}, {"stem": "Một căn phòng có thể tích 40 m³. Không khí trong phòng có nhiệt độ 27°C và áp suất 1,013·10⁵ Pa. Biết hằng số khí lí tưởng có giá trị <i>R<\/i> = 8,31 (J/mol.K), số Avogadro là <i>N<sub>A<\/sub><\/i> = 6,023·10²³ mol⁻¹. Số phân tử khí chứa trong phòng là", "options": {"A": "9,78·10²⁶.", "B": "7,96·10²⁶.", "C": "9,36·10²⁵.", "D": "6,78·10²³."}, "answer": "A", "expl": "T = 27 + 273 = 300 K. Số mol khí n = pV / (RT) = (1,013·10⁵ × 40) / (8,31 × 300) ≈ 1625,35 mol. Số phân tử N = n·N_A ≈ 1625,35 × 6,023·10²³ ≈ 9,79·10²⁶ ≈ 9,78·10²⁶."}, {"stem": "Một khối khí thực hiện các quá trình biến đổi trạng thái được mô tả bởi đồ thị trong hình bên dưới. Quá trình biến đổi trạng thái nào là đẳng nhiệt?", "svg": "<svg viewBox=\"0 0 320 230\" width=\"300\" style=\"max-width:100%;height:auto;display:block;margin:8px auto;\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <marker id=\"arr13\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\">\n      <path d=\"M0,0 L7,3.5 L0,7 Z\" fill=\"#1e293b\"/>\n    <\/marker>\n    <marker id=\"arr13b\" markerWidth=\"6\" markerHeight=\"6\" refX=\"5\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#1d4ed8\"/>\n    <\/marker>\n  <\/defs>\n  <!-- Grid dashed -->\n  <line x1=\"95\" y1=\"35\" x2=\"95\" y2=\"195\" stroke=\"#94a3b8\" stroke-dasharray=\"4,3\" stroke-width=\"1\"/>\n  <line x1=\"255\" y1=\"138\" x2=\"255\" y2=\"195\" stroke=\"#94a3b8\" stroke-dasharray=\"4,3\" stroke-width=\"1\"/>\n  <line x1=\"45\" y1=\"35\" x2=\"95\" y2=\"35\" stroke=\"#94a3b8\" stroke-dasharray=\"4,3\" stroke-width=\"1\"/>\n  <line x1=\"45\" y1=\"138\" x2=\"255\" y2=\"138\" stroke=\"#94a3b8\" stroke-dasharray=\"4,3\" stroke-width=\"1\"/>\n  <line x1=\"45\" y1=\"166\" x2=\"255\" y2=\"166\" stroke=\"#94a3b8\" stroke-dasharray=\"4,3\" stroke-width=\"1\"/>\n  <!-- Axes -->\n  <line x1=\"45\" y1=\"195\" x2=\"295\" y2=\"195\" stroke=\"#1e293b\" stroke-width=\"1.6\" marker-end=\"url(#arr13)\"/>\n  <line x1=\"45\" y1=\"195\" x2=\"45\" y2=\"14\" stroke=\"#1e293b\" stroke-width=\"1.6\" marker-end=\"url(#arr13)\"/>\n  <text x=\"292\" y=\"212\" font-size=\"12\" font-style=\"italic\" fill=\"#1e293b\" font-weight=\"700\">V<\/text>\n  <text x=\"28\" y=\"18\" font-size=\"12\" font-style=\"italic\" fill=\"#1e293b\" font-weight=\"700\">p<\/text>\n  <text x=\"32\" y=\"210\" font-size=\"11\" fill=\"#1e293b\">O<\/text>\n  <!-- Labels -->\n  <text x=\"20\" y=\"39\" font-size=\"11\" fill=\"#1e293b\">3p<tspan dy=\"3\" font-size=\"8.5\">1<\/tspan><\/text>\n  <text x=\"24\" y=\"141\" font-size=\"11\" fill=\"#1e293b\">p<tspan dy=\"3\" font-size=\"8.5\">1<\/tspan><\/text>\n  <text x=\"22\" y=\"164\" font-size=\"10\" fill=\"#1e293b\">p<tspan dy=\"2\" font-size=\"8\">1<\/tspan><\/text>\n  <line x1=\"20\" y1=\"168\" x2=\"36\" y2=\"168\" stroke=\"#1e293b\" stroke-width=\"0.9\"/>\n  <text x=\"25\" y=\"180\" font-size=\"10\" fill=\"#1e293b\">2<\/text>\n  <text x=\"89\" y=\"211\" font-size=\"11\" fill=\"#1e293b\">V<tspan dy=\"3\" font-size=\"8.5\">1<\/tspan><\/text>\n  <text x=\"247\" y=\"211\" font-size=\"11\" fill=\"#1e293b\">3V<tspan dy=\"3\" font-size=\"8.5\">1<\/tspan><\/text>\n  <!-- Hyperbola A -> B: p = 3p1*V1 / V -->\n  <path d=\"M95,35 Q145,115 255,138\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2\" marker-end=\"url(#arr13b)\"/>\n  <!-- Isochoric B -> C -->\n  <line x1=\"255\" y1=\"138\" x2=\"255\" y2=\"166\" stroke=\"#1d4ed8\" stroke-width=\"2\" marker-end=\"url(#arr13b)\"/>\n  <!-- Curved/line C -> A -->\n  <path d=\"M255,166 Q165,135 95,35\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" marker-end=\"url(#arr13b)\"/>\n  <!-- Points -->\n  <circle cx=\"95\" cy=\"35\" r=\"3\" fill=\"#dc2626\"/>\n  <text x=\"98\" y=\"30\" font-size=\"12\" font-weight=\"700\" fill=\"#1e293b\">A<\/text>\n  <circle cx=\"255\" cy=\"138\" r=\"3\" fill=\"#dc2626\"/>\n  <text x=\"261\" y=\"136\" font-size=\"12\" font-weight=\"700\" fill=\"#1e293b\">B<\/text>\n  <circle cx=\"255\" cy=\"166\" r=\"3\" fill=\"#dc2626\"/>\n  <text x=\"261\" y=\"170\" font-size=\"12\" font-weight=\"700\" fill=\"#1e293b\">C<\/text>\n<\/svg>", "options": {"A": "Quá trình A – B.", "B": "Quá trình B – C.", "C": "Quá trình C – A.", "D": "Không có quá trình nào."}, "answer": "A", "expl": "Tại A: p_A·V_A = 3p₁·V₁. Tại B: p_B·V_B = p₁·(3V₁) = 3p₁·V₁. Tại C: p_C·V_C = (p₁/2)·(3V₁) = 1,5p₁·V₁. Quá trình A – B có dạng đường cong hyperbol và p·V không đổi nên là đẳng nhiệt."}, {"stem": "Hai bình có thể tích bằng nhau và cùng một loại khí. Áp suất và nhiệt độ tuyệt đối của khí trong mỗi bình lần lượt là <i>p<\/i><sub>1<\/sub> và <i>T<\/i><sub>1<\/sub>, <i>p<\/i><sub>2<\/sub> và <i>T<\/i><sub>2<\/sub>. Hai bình được nối thông với nhau, sau một khoảng thời gian ngắn chất khí đạt tới áp suất chung <i>p<\/i> và nhiệt độ tuyệt đối chung <i>T<\/i>. Hệ thức nào sau đây đúng?", "options": {"A": "<span class=\"frac\"><span><i>p<\/i><\/span><span><i>T<\/i><\/span><\/span> = <span class=\"frac\"><span><i>p<\/i><sub>1<\/sub><\/span><span><i>T<\/i><sub>1<\/sub><\/span><\/span> + <span class=\"frac\"><span><i>p<\/i><sub>2<\/sub><\/span><span><i>T<\/i><sub>2<\/sub><\/span><\/span>.", "B": "<span class=\"frac\"><span>2<i>p<\/i><\/span><span><i>T<\/i><\/span><\/span> = <span class=\"frac\"><span><i>p<\/i><sub>1<\/sub><\/span><span><i>T<\/i><sub>1<\/sub><\/span><\/span> + <span class=\"frac\"><span><i>p<\/i><sub>2<\/sub><\/span><span><i>T<\/i><sub>2<\/sub><\/span><\/span>.", "C": "<span class=\"frac\"><span><i>p<\/i><\/span><span><i>T<\/i><\/span><\/span> = <span class=\"frac\"><span><i>p<\/i><sub>1<\/sub><i>T<\/i><sub>2<\/sub> + <i>p<\/i><sub>2<\/sub><i>T<\/i><sub>1<\/sub><\/span><span>(<i>T<\/i><sub>1<\/sub> + <i>T<\/i><sub>2<\/sub>)<sup>2<\/sup><\/span><\/span>.", "D": "<span class=\"frac\"><span><i>p<\/i><\/span><span><i>T<\/i><\/span><\/span> = <span class=\"frac\"><span><i>p<\/i><sub>1<\/sub><i>T<\/i><sub>2<\/sub> + <i>p<\/i><sub>2<\/sub><i>T<\/i><sub>1<\/sub><\/span><span><i>T<\/i><sub>1<\/sub><sup>2<\/sup> + <i>T<\/i><sub>2<\/sub><sup>2<\/sup><\/span><\/span>."}, "answer": "B", "expl": "Bảo toàn tổng số mol khí n = n₁ + n₂ với V₁ = V₂ = V và V_chung = 2V: p(2V)/(RT) = p₁V/(RT₁) + p₂V/(RT₂) ⇒ 2p/T = p₁/T₁ + p₂/T₂."}, {"stem": "Một bình đầy không khí ở điều kiện chuẩn (nhiệt độ 0°C, áp suất 1 atm), được đậy bằng một vật có khối lượng <i>m<\/i> = 2 kg. Tiết diện của miệng bình là 10 cm². Lấy 1 atm = 1,013·10⁵ Pa, <i>g<\/i> = 10 m/s², áp suất khí quyển <i>p<\/i><sub>0<\/sub> = 1 atm. Nhiệt độ cực đại của không khí trong bình để không khí không đẩy nắp bình lên và thoát ra ngoài gần nhất với giá trị là", "options": {"A": "37,6°C.", "B": "53,9°C.", "C": "327,6°C.", "D": "104,6°C."}, "answer": "B", "expl": "Áp suất cực đại trong bình: p₂ = p₀ + mg/S = 1,013·10⁵ + (2×10)/(10×10⁻⁴) = 1,213·10⁵ Pa. Quá trình đẳng tích: T₂ = T₁·(p₂/p₁) = 273 × (1,213/1,013) ≈ 326,9 K ⇒ t₂ = 326,9 − 273 ≈ 53,9°C."}, {"stem": "Một khí lí tưởng được chứa trong một bình kín có thể tích 2 lít ở áp suất 2 atm. Nếu mở bình để khí thoát ra ngoài thì thể tích của khí là bao nhiêu? Cho rằng nhiệt độ không đổi, áp suất khí quyển là 1 atm.", "options": {"A": "1 lít.", "B": "1,5 lít.", "C": "3,5 lít.", "D": "4 lít."}, "answer": "D", "expl": "Áp dụng định luật Boyle: p₁V₁ = p₂V₂ ⇒ 2 × 2 = 1 × V₂ ⇒ V₂ = 4 lít."}, {"stem": "Cho <i>p<\/i> là áp suất, <i>V<\/i> là thể tích, <i>T<\/i> (K) là nhiệt độ tuyệt đối của một lượng khí lí tưởng xác định. Hình nào dưới đây biểu diễn quá trình biến đổi trạng thái của lượng khí đó <b>khác<\/b> với các hình còn lại?", "svg": "<svg viewBox=\"0 0 600 135\" width=\"580\" style=\"max-width:100%;height:auto;display:block;margin:8px auto;\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <marker id=\"arr17\" markerWidth=\"6\" markerHeight=\"6\" refX=\"5\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#1e293b\"/>\n    <\/marker>\n  <\/defs>\n  <!-- Hình 1: p-T through O (isochoric) -->\n  <g transform=\"translate(15,10)\">\n    <line x1=\"20\" y1=\"90\" x2=\"120\" y2=\"90\" stroke=\"#1e293b\" stroke-width=\"1.4\" marker-end=\"url(#arr17)\"/>\n    <line x1=\"20\" y1=\"90\" x2=\"20\" y2=\"8\" stroke=\"#1e293b\" stroke-width=\"1.4\" marker-end=\"url(#arr17)\"/>\n    <line x1=\"20\" y1=\"90\" x2=\"42\" y2=\"68\" stroke=\"#d97706\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/>\n    <line x1=\"42\" y1=\"68\" x2=\"98\" y2=\"14\" stroke=\"#d97706\" stroke-width=\"2.2\"/>\n    <text x=\"8\" y=\"14\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">p<\/text>\n    <text x=\"115\" y=\"104\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">T<\/text>\n    <text x=\"8\" y=\"99\" font-size=\"10\" fill=\"#1e293b\">O<\/text>\n    <text x=\"50\" y=\"116\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1e293b\">Hình 1<\/text>\n  <\/g>\n  <!-- Hình 2: V-p vertical (isobaric) -->\n  <g transform=\"translate(160,10)\">\n    <line x1=\"20\" y1=\"90\" x2=\"120\" y2=\"90\" stroke=\"#1e293b\" stroke-width=\"1.4\" marker-end=\"url(#arr17)\"/>\n    <line x1=\"20\" y1=\"90\" x2=\"20\" y2=\"8\" stroke=\"#1e293b\" stroke-width=\"1.4\" marker-end=\"url(#arr17)\"/>\n    <line x1=\"65\" y1=\"90\" x2=\"65\" y2=\"62\" stroke=\"#1e293b\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/>\n    <line x1=\"65\" y1=\"62\" x2=\"65\" y2=\"14\" stroke=\"#d97706\" stroke-width=\"2.2\"/>\n    <text x=\"7\" y=\"14\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">V<\/text>\n    <text x=\"115\" y=\"104\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">p<\/text>\n    <text x=\"8\" y=\"99\" font-size=\"10\" fill=\"#1e293b\">O<\/text>\n    <text x=\"50\" y=\"116\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1e293b\">Hình 2<\/text>\n  <\/g>\n  <!-- Hình 3: V-T through O (isobaric) -->\n  <g transform=\"translate(305,10)\">\n    <line x1=\"20\" y1=\"90\" x2=\"120\" y2=\"90\" stroke=\"#1e293b\" stroke-width=\"1.4\" marker-end=\"url(#arr17)\"/>\n    <line x1=\"20\" y1=\"90\" x2=\"20\" y2=\"8\" stroke=\"#1e293b\" stroke-width=\"1.4\" marker-end=\"url(#arr17)\"/>\n    <line x1=\"20\" y1=\"90\" x2=\"42\" y2=\"68\" stroke=\"#1e293b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n    <line x1=\"42\" y1=\"68\" x2=\"98\" y2=\"14\" stroke=\"#d97706\" stroke-width=\"2.2\"/>\n    <text x=\"7\" y=\"14\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">V<\/text>\n    <text x=\"115\" y=\"104\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">T<\/text>\n    <text x=\"8\" y=\"99\" font-size=\"10\" fill=\"#1e293b\">O<\/text>\n    <text x=\"50\" y=\"116\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1e293b\">Hình 3<\/text>\n  <\/g>\n  <!-- Hình 4: p-T horizontal (isobaric) -->\n  <g transform=\"translate(450,10)\">\n    <line x1=\"20\" y1=\"90\" x2=\"120\" y2=\"90\" stroke=\"#1e293b\" stroke-width=\"1.4\" marker-end=\"url(#arr17)\"/>\n    <line x1=\"20\" y1=\"90\" x2=\"20\" y2=\"8\" stroke=\"#1e293b\" stroke-width=\"1.4\" marker-end=\"url(#arr17)\"/>\n    <line x1=\"20\" y1=\"45\" x2=\"44\" y2=\"45\" stroke=\"#1e293b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n    <line x1=\"44\" y1=\"45\" x2=\"102\" y2=\"45\" stroke=\"#d97706\" stroke-width=\"2.2\"/>\n    <text x=\"8\" y=\"14\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">p<\/text>\n    <text x=\"115\" y=\"104\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">T<\/text>\n    <text x=\"8\" y=\"99\" font-size=\"10\" fill=\"#1e293b\">O<\/text>\n    <text x=\"50\" y=\"116\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1e293b\">Hình 4<\/text>\n  <\/g>\n<\/svg>", "options": {"A": "Hình 1.", "B": "Hình 2.", "C": "Hình 3.", "D": "Hình 4."}, "answer": "A", "expl": "Hình 2, 3, 4 đều biểu diễn quá trình đẳng áp (p = hằng số). Riêng Hình 1 trong hệ (p, T) là đường thẳng kéo dài qua gốc O nên biểu diễn quá trình đẳng tích (V = hằng số)."}, {"stem": "Hệ thức nào sau đây là của định luật Charles?", "options": {"A": "<i>V<\/i><sub>1<\/sub><i>T<\/i><sub>1<\/sub> = <i>V<\/i><sub>2<\/sub><i>T<\/i><sub>2<\/sub>.", "B": "<span class=\"frac\"><span><i>V<\/i><\/span><span><i>T<\/i><\/span><\/span> = hằng số.", "C": "<i>pV<\/i> = hằng số.", "D": "<span class=\"frac\"><span><i>T<\/i><\/span><span><i>p<\/i><\/span><\/span> = hằng số."}, "answer": "B", "expl": "Định luật Charles phát biểu về quá trình đẳng áp của một lượng khí xác định: V / T = hằng số."}], "p2": [{"stem": "Cho biết nhiệt dung riêng của nước đá là 2090 J/kg.K và nhiệt nóng chảy riêng của nước đá 3,4·10⁵ J/kg. Cung cấp nhiệt lượng cho 5 kg nước đá ở −10°C chuyển hoàn toàn thành nước ở 0°C.", "statements": {"a": "Nhiệt lượng cần cung cấp để 5 kg nước đá ở 0°C chuyển thành nước là 17·10⁵ J.", "b": "Nhiệt lượng cần cung cấp cho 5 kg nước đá ở −10°C chuyển thành nước ở 0°C là 18045 kJ.", "c": "Nếu tiếp tục cung cấp nhiệt lượng thì nhiệt độ của nước sẽ tăng lên, lớn hơn 0°C.", "d": "Nhiệt lượng cần cung cấp cho 5 kg nước đá ở −10°C chuyển thành nước đá ở 0°C là 1045 kJ."}, "answer": {"a": true, "b": false, "c": true, "d": false}, "expl_lines": ["a) [ĐÚNG] Nhiệt lượng nóng chảy: Q₂ = m·λ = 5 × 3,4·10⁵ = 17·10⁵ J = 1700 kJ.", "b) [SAI] Tổng nhiệt lượng: Q = Q₁ + Q₂ = 104,5 kJ + 1700 kJ = 1804,5 kJ (không phải 18045 kJ).", "c) [ĐÚNG] Khi đá đã nóng chảy hoàn toàn thành nước ở 0°C, cung cấp thêm nhiệt sẽ làm nhiệt độ nước tăng lên lớn hơn 0°C.", "d) [SAI] Nhiệt lượng tăng nhiệt từ −10°C lên 0°C: Q₁ = m·c·Δt = 5 × 2090 × 10 = 104 500 J = 104,5 kJ (không phải 1045 kJ)."]}, {"stem": "Viên đạn chì có khối lượng <i>m<\/i> = 50 g, nhiệt dung riêng <i>c<\/i> = 0,12 (kJ/kg.K) đang bay với vận tốc <i>v<\/i><sub>0<\/sub> = 360 km/h xuyên vào một tấm thép. Sau khi xuyên qua tấm thép, vận tốc viên đạn giảm còn 72 km/h.", "statements": {"a": "Khi viên đạn xuyên vào tấm thép thì tấm thép tác dụng vào viên đạn một lực <i>F&#x20D7;<\/i>, lực này sinh công làm giảm động năng của viên đạn.", "b": "Sau khi xuyên qua tấm thép, động năng của viên đạn giảm đi 480 J.", "c": "Nội năng của hệ gồm đạn và tấm thép tăng thêm một lượng là 240 J.", "d": "Giả sử có 60% lượng nội năng tăng thêm của hệ (đạn và tấm thép) biến thành nhiệt làm nóng viên đạn. Độ tăng nhiệt độ của viên đạn là 24°C."}, "answer": {"a": true, "b": false, "c": true, "d": true}, "expl_lines": ["a) [ĐÚNG] Tấm thép tác dụng lực cản F⃗ ngược chiều chuyển động sinh công âm làm giảm động năng viên đạn.", "b) [SAI] Đổi đơn vị: m = 0,05 kg; v₀ = 100 m/s; v = 20 m/s. Độ giảm động năng: ΔW_đ = ½·m·(v₀² − v²) = 0,5 × 0,05 × (10000 − 400) = 240 J (không phải 480 J).", "c) [ĐÚNG] Toàn bộ phần động năng bị giảm chuyển hóa thành nội năng của hệ (đạn và tấm thép): ΔU = 240 J.", "d) [ĐÚNG] Nhiệt lượng đạn nhận: Q = 0,6 × 240 = 144 J ⇒ Δt = Q / (m·c) = 144 / (0,05 × 120) = 24°C."]}, {"stem": "Một khối khí lí tưởng thực hiện các quá trình biến đổi trạng thái (1) → (2) → (3) như được mô tả trong hình bên. Biết <i>p<\/i><sub>2<\/sub> = 2<i>p<\/i><sub>1<\/sub>; <i>V<\/i><sub>3<\/sub> = 2<i>V<\/i><sub>1<\/sub>. Mỗi ý sau đây là đúng hay sai?", "svg": "<svg viewBox=\"0 0 280 215\" width=\"250\" style=\"max-width:100%;height:auto;display:block;margin:6px auto;\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <marker id=\"a23\" markerWidth=\"6\" markerHeight=\"6\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#1e293b\"/><\/marker>\n    <marker id=\"a23b\" markerWidth=\"6\" markerHeight=\"6\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#1d4ed8\"/><\/marker>\n  <\/defs>\n  <!-- Dashed guides -->\n  <line x1=\"40\" y1=\"68\" x2=\"195\" y2=\"68\" stroke=\"#94a3b8\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"40\" y1=\"128\" x2=\"115\" y2=\"128\" stroke=\"#94a3b8\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"115\" y1=\"128\" x2=\"115\" y2=\"185\" stroke=\"#94a3b8\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"195\" y1=\"68\" x2=\"195\" y2=\"185\" stroke=\"#94a3b8\" stroke-dasharray=\"4,3\"/>\n  <!-- Axes -->\n  <line x1=\"40\" y1=\"185\" x2=\"262\" y2=\"185\" stroke=\"#1e293b\" stroke-width=\"1.5\" marker-end=\"url(#a23)\"/>\n  <line x1=\"40\" y1=\"185\" x2=\"40\" y2=\"16\" stroke=\"#1e293b\" stroke-width=\"1.5\" marker-end=\"url(#a23)\"/>\n  <text x=\"256\" y=\"201\" font-size=\"11.5\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">V<\/text>\n  <text x=\"26\" y=\"22\" font-size=\"11.5\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">p<\/text>\n  <text x=\"27\" y=\"198\" font-size=\"11\" fill=\"#1e293b\">O<\/text>\n  <text x=\"20\" y=\"72\" font-size=\"10.5\" fill=\"#1e293b\">p<tspan dy=\"3\" font-size=\"8\">2<\/tspan><\/text>\n  <text x=\"20\" y=\"132\" font-size=\"10.5\" fill=\"#1e293b\">p<tspan dy=\"3\" font-size=\"8\">1<\/tspan><\/text>\n  <text x=\"108\" y=\"200\" font-size=\"10.5\" fill=\"#1e293b\">V<tspan dy=\"3\" font-size=\"8\">1<\/tspan><\/text>\n  <text x=\"188\" y=\"200\" font-size=\"10.5\" fill=\"#1e293b\">V<tspan dy=\"3\" font-size=\"8\">3<\/tspan><\/text>\n  <!-- Background hyperbola -->\n  <path d=\"M58,28 Q80,145 240,162\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.1\"/>\n  <!-- (1)->(2) isothermal -->\n  <path d=\"M115,128 Q87,104 71,68\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.3\" marker-end=\"url(#a23b)\"/>\n  <!-- (2)->(3) isobaric -->\n  <line x1=\"71\" y1=\"68\" x2=\"195\" y2=\"68\" stroke=\"#1d4ed8\" stroke-width=\"2.3\" marker-end=\"url(#a23b)\"/>\n  <!-- Points -->\n  <circle cx=\"115\" cy=\"128\" r=\"3\" fill=\"#dc2626\"/>\n  <text x=\"120\" y=\"126\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\">(1)<\/text>\n  <circle cx=\"71\" cy=\"68\" r=\"3\" fill=\"#dc2626\"/>\n  <text x=\"64\" y=\"59\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\">(2)<\/text>\n  <circle cx=\"195\" cy=\"68\" r=\"3\" fill=\"#dc2626\"/>\n  <text x=\"188\" y=\"59\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\">(3)<\/text>\n<\/svg>", "statements": {"a": "(1) → (2) là quá trình đẳng nhiệt.", "b": "(2) → (3) là quá trình đẳng áp.", "c": "Thể tích khí ở trạng thái (2) là: <i>V<\/i><sub>2<\/sub> = <span class=\"frac\"><span>1<\/span><span>3<\/span><\/span><i>V<\/i><sub>1<\/sub>.", "d": "Nhiệt độ khí ở trạng thái (3) gấp 3 lần nhiệt độ khí ở trạng thái (1): <i>T<\/i><sub>3<\/sub> = 3<i>T<\/i><sub>1<\/sub>."}, "answer": {"a": true, "b": true, "c": false, "d": false}, "expl_lines": ["a) [ĐÚNG] Đường (1) → (2) nằm trên đường cong hyperbol trong hệ tọa độ (p, V) nên là quá trình đẳng nhiệt (T₂ = T₁).", "b) [ĐÚNG] Đường (2) → (3) song song trục OV (p = p₂ = hằng số) nên là quá trình đẳng áp.", "c) [SAI] Quá trình (1) → (2) đẳng nhiệt: p₁V₁ = p₂V₂ ⇒ V₂ = (p₁/p₂)·V₁ = V₁/2 (không phải V₁/3).", "d) [SAI] Quá trình (2) → (3) đẳng áp: V₃/T₃ = V₂/T₂ ⇒ T₃ = T₂·(V₃/V₂) = T₁·(2V₁ / 0,5V₁) = 4T₁ (không phải 3T₁)."]}, {"stem": "Cho 5 g khí lí tưởng nhận công để biến đổi từ trạng thái (1) sang trạng thái (2) như đồ thị hình bên. Biết nhiệt độ của khối khí ở trạng thái (1) là 600 K. Biết nhiệt dung riêng của khí trong quá trình biến đổi này là <i>c<\/i> = 900 J/kg.K.", "svg": "<svg viewBox=\"0 0 280 185\" width=\"250\" style=\"max-width:100%;height:auto;display:block;margin:6px auto;\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <marker id=\"a24\" markerWidth=\"6\" markerHeight=\"6\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#1e293b\"/><\/marker>\n    <marker id=\"a24b\" markerWidth=\"6\" markerHeight=\"6\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#1d4ed8\"/><\/marker>\n  <\/defs>\n  <line x1=\"48\" y1=\"68\" x2=\"105\" y2=\"68\" stroke=\"#94a3b8\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"105\" y1=\"68\" x2=\"105\" y2=\"152\" stroke=\"#94a3b8\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"192\" y1=\"68\" x2=\"192\" y2=\"152\" stroke=\"#94a3b8\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"48\" y1=\"152\" x2=\"255\" y2=\"152\" stroke=\"#1e293b\" stroke-width=\"1.5\" marker-end=\"url(#a24)\"/>\n  <line x1=\"48\" y1=\"152\" x2=\"48\" y2=\"20\" stroke=\"#1e293b\" stroke-width=\"1.5\" marker-end=\"url(#a24)\"/>\n  <text x=\"20\" y=\"18\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\">p (kPa)<\/text>\n  <text x=\"210\" y=\"170\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\">V (dm<tspan dy=\"-3\" font-size=\"8\">3<\/tspan><tspan dy=\"3\">)<\/tspan><\/text>\n  <text x=\"36\" y=\"164\" font-size=\"10.5\" fill=\"#1e293b\">0<\/text>\n  <text x=\"26\" y=\"72\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\">80<\/text>\n  <text x=\"100\" y=\"167\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\">4<\/text>\n  <text x=\"184\" y=\"167\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\">10<\/text>\n  <!-- Isobaric (1)->(2) -->\n  <line x1=\"192\" y1=\"68\" x2=\"105\" y2=\"68\" stroke=\"#1d4ed8\" stroke-width=\"2.5\" marker-end=\"url(#a24b)\"/>\n  <circle cx=\"192\" cy=\"68\" r=\"3.2\" fill=\"#dc2626\"/>\n  <text x=\"185\" y=\"57\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\">(1)<\/text>\n  <circle cx=\"105\" cy=\"68\" r=\"3.2\" fill=\"#dc2626\"/>\n  <text x=\"98\" y=\"57\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\">(2)<\/text>\n<\/svg>", "statements": {"a": "Nhiệt độ của khối khí ở trạng thái (2) là 240°C.", "b": "Khối khí nhận một công có giá trị 480 J.", "c": "Khối khí nhận từ môi trường bên ngoài một nhiệt lượng 1620 J.", "d": "Nội năng của khối khí tăng thêm một lượng 1140 J."}, "answer": {"a": false, "b": true, "c": false, "d": false}, "expl_lines": ["a) [SAI] Quá trình đẳng áp: T₂ = T₁·(V₂/V₁) = 600 × (4/10) = 240 K, tương ứng t₂ = 240 − 273 = −33°C (không phải 240°C).", "b) [ĐÚNG] Thể tích giảm nên khí nhận công: A = p·(V₁ − V₂) = 80×10³ × (10 − 4)×10⁻³ = 480 J.", "c) [SAI] Nhiệt độ giảm từ 600 K xuống 240 K nên khí TỎA nhiệt lượng: Q = m·c·(T₂ − T₁) = 0,005 × 900 × (−360) = −1620 J.", "d) [SAI] Theo nguyên lí I NĐLH: ΔU = Q + A = −1620 + 480 = −1140 J (nội năng GIẢM 1140 J, không phải tăng)."]}], "p3": [{"stem": "Trong một động cơ đốt trong, khối khí có nhiệt độ ban đầu là 38°C được nén để thể tích giảm còn <span class=\"frac\"><span>1<\/span><span>15<\/span><\/span> thể tích ban đầu và áp suất tăng lên đến 42 lần áp suất ban đầu. Nhiệt độ khối khí sau khi nén sẽ bằng bao nhiêu °C? <i>(Kết quả làm tròn đến phần nguyên)<\/i>", "answer": "598", "accept": ["598"], "expl": "T₁ = 38 + 273 = 311 K. Phương trình trạng thái: p₁V₁/T₁ = p₂V₂/T₂ ⇒ T₂ = T₁·(p₂/p₁)·(V₂/V₁) = 311 × 42 × (1/15) = 870,8 K ⇒ t₂ = 870,8 − 273 = 597,8°C ≈ 598°C."}, {"stem": "Một khối khí ở nhiệt độ 27°C có thể tích là 10 lít. Nhiệt độ khối khí là bao nhiêu (°C) khi thể tích khối khí đó là 12 lít? Coi áp suất khí không đổi.", "answer": "87", "accept": ["87"], "expl": "Quá trình đẳng áp: V₁/T₁ = V₂/T₂ ⇒ T₂ = T₁·(V₂/V₁) = (27 + 273) × (12/10) = 360 K ⇒ t₂ = 360 − 273 = 87°C."}, {"stem": "Một bình hình trụ kín đặt thẳng đứng được chia làm hai phần ngăn cách nhau bởi một pittông nặng cách nhiệt. Phần trên chứa 1 mol và phần dưới chứa 2 mol của cùng một chất khí. Khi nhiệt độ hai phần cùng là <i>t<\/i><sub>0<\/sub> = 27°C thì áp suất khí ở phần dưới bằng 3 lần áp suất khí ở phần trên. Giữ nhiệt độ phần trên không đổi, hỏi phải làm cho nhiệt độ của khí ở phần dưới tăng lên đến bao nhiêu °C để pittông nằm ngay chính giữa bình?", "svg": "<svg viewBox=\"0 0 130 210\" width=\"110\" style=\"max-width:100%;height:auto;display:block;margin:6px auto;\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"cyl\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n      <stop offset=\"0%\" stop-color=\"#cbd5e1\"/><stop offset=\"30%\" stop-color=\"#f8fafc\"/><stop offset=\"70%\" stop-color=\"#e2e8f0\"/><stop offset=\"100%\" stop-color=\"#94a3b8\"/>\n    <\/linearGradient>\n    <linearGradient id=\"pis\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n      <stop offset=\"0%\" stop-color=\"#475569\"/><stop offset=\"50%\" stop-color=\"#94a3b8\"/><stop offset=\"100%\" stop-color=\"#334155\"/>\n    <\/linearGradient>\n  <\/defs>\n  <!-- Cylinder body -->\n  <rect x=\"35\" y=\"20\" width=\"60\" height=\"170\" fill=\"url(#cyl)\" stroke=\"#475569\" stroke-width=\"1.8\"/>\n  <!-- Top & bottom caps -->\n  <ellipse cx=\"65\" cy=\"20\" rx=\"30\" ry=\"7\" fill=\"#64748b\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n  <ellipse cx=\"65\" cy=\"190\" rx=\"30\" ry=\"7\" fill=\"#64748b\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n  <!-- Piston (dividing upper 3/5 and lower 2/5) -->\n  <rect x=\"36\" y=\"118\" width=\"58\" height=\"12\" fill=\"url(#pis)\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n  <ellipse cx=\"65\" cy=\"118\" rx=\"29\" ry=\"5\" fill=\"#94a3b8\" stroke=\"#334155\" stroke-width=\"0.9\"/>\n  <!-- Labels -->\n  <text x=\"65\" y=\"74\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#1e293b\">V<tspan dy=\"3\" font-size=\"10\">1<\/tspan><\/text>\n  <text x=\"65\" y=\"164\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#1e293b\">V<tspan dy=\"3\" font-size=\"10\">2<\/tspan><\/text>\n<\/svg>", "answer": "127", "accept": ["127"], "expl": "Ban đầu: p₂ = 3p₁ ⇒ áp suất do trọng lượng pittông Δp = p₂ − p₁ = 2p₁. Theo phương trình khí: p₁V₁ = R·T₀ và 3p₁V₂ = 2R·T₀ ⇒ V₂ = (2/3)V₁ ⇒ V = V₁ + V₂ = (5/3)V₁. Khi pittông ở giữa: V₁' = V₂' = V/2 = (5/6)V₁. Phần trên đẳng nhiệt: p₁' = p₁·(V₁/V₁') = 1,2p₁ ⇒ p₂' = p₁' + 2p₁ = 3,2p₁. Phần dưới: T₂' = T₀·(p₂'V₂')/(p₂V₂) = 300 × (3,2 × 5/6) / (3 × 2/3) = 400 K ⇒ t₂' = 127°C."}, {"stem": "Trong xilanh của một động cơ đốt trong có 2 dm³ hỗn hợp khí dưới áp suất 1,5 atm và nhiệt độ 47°C. Pit tông nén xuống làm cho thể tích của hỗn hợp khí chỉ còn 0,2 dm³ và áp suất tăng lên 21 atm. Tính nhiệt độ của hỗn hợp khí nén theo °C?", "answer": "175", "accept": ["175"], "expl": "T₁ = 47 + 273 = 320 K. Áp dụng p₁V₁/T₁ = p₂V₂/T₂ ⇒ T₂ = 320 × (21 × 0,2) / (1,5 × 2) = 448 K ⇒ t₂ = 448 − 273 = 175°C."}, {"stem": "Một bình có thể tích 0,20 m³ chứa một loại khí ở nhiệt độ 27°C. Cho biết hằng số Boltzmann <i>k<\/i> = 1,38·10⁻²³ J/K. Động năng trung bình của phân tử khí trong bình là <i>x<\/i>·10⁻²¹ J. Giá trị của <i>x<\/i> bằng bao nhiêu? <i>(Kết quả lấy 2 chữ số sau dấu phẩy thập phân)<\/i>", "answer": "6,21", "accept": ["6,21", "6.21"], "expl": "T = 27 + 273 = 300 K. Động năng tịnh tiến trung bình của phân tử khí: W̄_đ = (3/2)·k·T = 1,5 × 1,38·10⁻²³ × 300 = 6,21·10⁻²¹ J ⇒ x = 6,21."}, {"stem": "Một bình đựng 2,5 g khí Heli có thể tích 5 lít và nhiệt độ ở 27°C. Cho biết khối mol của Heli là 4 gam/mol, hằng số <i>R<\/i> = 8,31 J/mol.K. Áp suất khí trong bình là <i>x<\/i>·10⁵ (N/m²). Giá trị của <i>x<\/i> bằng bao nhiêu? <i>(Kết quả lấy 1 chữ số sau dấu phẩy thập phân)<\/i>", "answer": "3,1", "accept": ["3,1", "3.1", "3,12", "3.12"], "expl": "n = 2,5/4 = 0,625 mol; V = 5×10⁻³ m³; T = 300 K. Áp suất: p = nRT / V = (0,625 × 8,31 × 300) / (5×10⁻³) = 311 625 Pa ≈ 3,12×10⁵ Pa ⇒ x ≈ 3,1."}]};
+const STORAGE_KEY = "azota_vl12_de1_full_v2";
+const LETTERS = ["A", "B", "C", "D"];
+const TF_KEYS = ["a", "b", "c", "d"];
+
+let state = { submitted: false, showExpl: true, filter: "all", p1: [], p2: [], p3: [], ansP1: {}, ansP2: {}, ansP3: {} };
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function fmtNum(n, d = 2) { return n.toFixed(d).replace(".", ","); }
+function normShort(s) { return String(s || "").trim().replace(/\s+/g, "").replace(",", "."); }
+function checkP3(userVal, q) {
+  const norm = normShort(userVal);
+  if (!norm) return false;
+  return (q.accept || [q.answer]).some(a => normShort(a) === norm);
+}
+
+function buildExam() {
+  const p1 = shuffle(RAW_DATA.p1.map((q, i) => ({ ...q, uid: "p1_" + i }))).map(q => {
+    const shuf = shuffle(LETTERS.map(l => ({ orig: l, text: q.options[l] })));
+    const options = {}; let answer = "";
+    shuf.forEach((it, idx) => { const nl = LETTERS[idx]; options[nl] = it.text; if (it.orig === q.answer) answer = nl; });
+    return { uid: q.uid, stem: q.stem, svg: q.svg || "", options, answer, expl: q.expl || "" };
+  });
+  const p2 = shuffle(RAW_DATA.p2.map((q, i) => ({ ...q, uid: "p2_" + i }))).map(q => {
+    const shuf = shuffle(TF_KEYS.map(k => ({ orig: k, text: q.statements[k], val: !!q.answer[k] })));
+    const statements = {}; const answer = {}; const mapOrig = {};
+    shuf.forEach((it, idx) => { const nk = TF_KEYS[idx]; statements[nk] = it.text; answer[nk] = it.val; mapOrig[it.orig] = nk; });
+    return { uid: q.uid, stem: q.stem, svg: q.svg || "", statements, answer, expl_lines: q.expl_lines || [], mapOrig };
+  });
+  const p3 = shuffle(RAW_DATA.p3.map((q, i) => ({ ...q, uid: "p3_" + i })));
+  state = { submitted: false, showExpl: true, filter: "all", p1, p2, p3, ansP1: {}, ansP2: {}, ansP3: {} };
+  saveState();
+}
+
+function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+function loadState() {
+  try {
+    const d = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (!d || !Array.isArray(d.p1) || d.p1.length !== 18 || !Array.isArray(d.p2) || d.p2.length !== 4 || !Array.isArray(d.p3) || d.p3.length !== 6) return false;
+    state = d; return true;
+  } catch (e) { return false; }
+}
+function calcP2Pts(c) { return c === 1 ? 0.1 : c === 2 ? 0.25 : c === 3 ? 0.5 : c === 4 ? 1.0 : 0; }
+
+function scoreExam() {
+  let p1Right = 0, p1Done = 0;
+  state.p1.forEach(q => { if (state.ansP1[q.uid]) p1Done++; if (state.ansP1[q.uid] === q.answer) p1Right++; });
+  let p2Pts = 0, p2SubRight = 0, p2DoneQ = 0;
+  const p2Details = state.p2.map(q => {
+    const m = state.ansP2[q.uid] || {};
+    let subOk = 0, subDone = 0;
+    TF_KEYS.forEach(k => { if (typeof m[k] === "boolean") { subDone++; if (m[k] === q.answer[k]) subOk++; } });
+    if (subDone > 0) p2DoneQ++;
+    p2SubRight += subOk;
+    const pts = calcP2Pts(subOk); p2Pts += pts;
+    return { subOk, subDone, pts, status: subOk === 4 ? "ok" : (subOk === 0 ? "bad" : "part") };
+  });
+  let p3Right = 0, p3Done = 0;
+  const p3Details = state.p3.map(q => {
+    const val = (state.ansP3[q.uid] || "").trim();
+    if (val) p3Done++;
+    const ok = checkP3(val, q);
+    if (ok) p3Right++;
+    return { val, ok };
+  });
+  const p1Pts = p1Right * 0.25, p3Pts = p3Right * 0.25;
+  const total = p1Pts + p2Pts + p3Pts;
+  return { p1Right, p1Done, p1Pts, p2Pts, p2SubRight, p2DoneQ, p2Details, p3Right, p3Done, p3Pts, p3Details, total };
+}
+
+function renderAll() {
+  const sc = state.submitted ? scoreExam() : null;
+  let html = `<div class="sec-header"><h2>PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn</h2><p>Gồm 18 câu (0,25 đ/câu = 4,50 đ). Mỗi câu chỉ chọn một phương án đúng.</p></div>`;
+  state.p1.forEach((q, idx) => {
+    const picked = state.ansP1[q.uid] || "", ok = picked === q.answer;
+    if (state.submitted && state.filter === "wrong" && ok) return;
+    if (state.submitted && state.filter === "blank" && picked) return;
+    let cardCls = "q-card", badge = "";
+    if (state.submitted) {
+      cardCls += ok ? " graded-ok" : " graded-bad";
+      badge = ok ? `<span class="q-badge ok">Đúng (+0,25 đ)</span>` : `<span class="q-badge bad">${picked ? "Sai" : "Chưa làm"} • Đáp án: ${q.answer}</span>`;
+    }
+    html += `<article class="${cardCls}" id="card_${q.uid}"><div class="q-head"><span class="q-num">Câu ${idx + 1}</span>${badge}</div><div class="q-stem">${q.stem}</div>`;
+    if (q.svg) html += `<div class="q-svg">${q.svg}</div>`;
+    html += `<div class="opts">`;
+    LETTERS.forEach(l => {
+      let cls = "opt-btn";
+      if (!state.submitted) { if (picked === l) cls += " selected"; }
+      else { if (l === q.answer) cls += " correct"; else if (picked === l) cls += " wrong"; }
+      html += `<button class="${cls}" ${state.submitted ? "disabled" : ""} data-action="pick-p1" data-uid="${q.uid}" data-val="${l}"><span class="opt-lbl">${l}</span><span>${q.options[l]}</span></button>`;
+    });
+    html += `</div>`;
+    if (state.submitted && q.expl) html += `<div class="expl-box ${state.showExpl ? "show" : ""}"><div class="expl-title">Hướng dẫn giải</div><p>${q.expl}</p></div>`;
+    html += `</article>`;
+  });
+
+  html += `<div class="sec-header"><h2>PHẦN II. Câu trắc nghiệm đúng – sai</h2><p>Gồm 4 câu (tối đa 4,00 đ). 1 ý: 0,1 đ • 2 ý: 0,25 đ • 3 ý: 0,5 đ • 4 ý: 1,0 đ.</p></div>`;
+  state.p2.forEach((q, idx) => {
+    const m = state.ansP2[q.uid] || {}, det = sc ? sc.p2Details[idx] : null;
+    if (state.submitted && state.filter === "wrong" && det.subOk === 4) return;
+    if (state.submitted && state.filter === "blank" && det.subDone > 0) return;
+    let cardCls = "q-card", badge = "";
+    if (state.submitted) {
+      cardCls += det.status === "ok" ? " graded-ok" : (det.status === "part" ? " graded-part" : " graded-bad");
+      badge = `<span class="q-badge ${det.status}">${det.subOk}/4 ý đúng (+${fmtNum(det.pts, det.pts === 0.25 ? 2 : 1)} đ)</span>`;
+    }
+    html += `<article class="${cardCls}" id="card_${q.uid}"><div class="q-head"><span class="q-num">Câu ${idx + 1}</span>${badge}</div><div class="q-stem">${q.stem}</div>`;
+    if (q.svg) html += `<div class="q-svg">${q.svg}</div>`;
+    html += `<div class="tf-list">`;
+    TF_KEYS.forEach(k => {
+      const picked = m[k], has = typeof picked === "boolean", real = q.answer[k];
+      let rowCls = "tf-row", tag = "";
+      if (state.submitted) {
+        rowCls += (has && picked === real) ? " ok" : " bad";
+        tag = `<span class="tf-ans-tag" style="color:${(has && picked === real) ? "var(--success)" : "var(--danger)"}">Đáp án: ${real ? "Đúng" : "Sai"}</span>`;
+      }
+      const dCls = !state.submitted ? (picked === true ? " selected" : "") : (picked === true ? (real === true ? " ans-ok" : " ans-bad") : (real === true ? " ans-ok" : ""));
+      const sCls = !state.submitted ? (picked === false ? " selected" : "") : (picked === false ? (real === false ? " ans-ok" : " ans-bad") : (real === false ? " ans-ok" : ""));
+      html += `<div class="${rowCls}"><div class="tf-text"><strong>${k})</strong> ${q.statements[k]}</div><div class="tf-btns"><button class="tf-btn${dCls}" ${state.submitted ? "disabled" : ""} data-action="pick-p2" data-uid="${q.uid}" data-key="${k}" data-val="true">Đúng</button><button class="tf-btn${sCls}" ${state.submitted ? "disabled" : ""} data-action="pick-p2" data-uid="${q.uid}" data-key="${k}" data-val="false">Sai</button>${tag}</div></div>`;
+    });
+    html += `</div>`;
+    if (state.submitted && q.expl_lines.length) {
+      const sorted = q.expl_lines.map(line => {
+        const mm = line.match(/^([a-d])\)\s*(.*)$/);
+        const nk = mm ? (q.mapOrig[mm[1]] || mm[1]) : "z";
+        return { nk, html: mm ? `<strong>${nk})</strong> ${mm[2]}` : line };
+      }).sort((a, b) => a.nk.localeCompare(b.nk));
+      html += `<div class="expl-box ${state.showExpl ? "show" : ""}"><div class="expl-title">Hướng dẫn giải</div>${sorted.map(x => `<p>${x.html}</p>`).join("")}</div>`;
+    }
+    html += `</article>`;
+  });
+
+  html += `<div class="sec-header"><h2>PHẦN III. Câu hỏi trắc nghiệm yêu cầu trả lời ngắn</h2><p>Gồm 6 câu (0,25 đ/câu = 1,50 đ). Điền giá trị số (dùng dấu phẩy hoặc dấu chấm đều được).</p></div>`;
+  state.p3.forEach((q, idx) => {
+    const val = state.ansP3[q.uid] || "", det = sc ? sc.p3Details[idx] : null;
+    if (state.submitted && state.filter === "wrong" && det.ok) return;
+    if (state.submitted && state.filter === "blank" && val.trim()) return;
+    let cardCls = "q-card", badge = "";
+    if (state.submitted) {
+      cardCls += det.ok ? " graded-ok" : " graded-bad";
+      badge = det.ok ? `<span class="q-badge ok">Đúng (+0,25 đ)</span>` : `<span class="q-badge bad">${val.trim() ? "Sai" : "Chưa làm"} • Đáp án: ${q.answer}</span>`;
+    }
+    const inpCls = state.submitted ? (det.ok ? " ok" : " bad") : "";
+    const safeVal = val.replace(/"/g, "&quot;");
+    html += `<article class="${cardCls}" id="card_${q.uid}"><div class="q-head"><span class="q-num">Câu ${idx + 1}</span>${badge}</div><div class="q-stem">${q.stem}</div>`;
+    if (q.svg) html += `<div class="q-svg">${q.svg}</div>`;
+    html += `<div class="short-wrap"><input type="text" class="short-input${inpCls}" placeholder="Nhập đáp án..." value="${safeVal}" ${state.submitted ? "disabled" : ""} data-action="input-p3" data-uid="${q.uid}">${state.submitted && !det.ok ? `<span class="short-ans-hint">Đáp án đúng: ${q.answer}</span>` : ""}</div>`;
+    if (state.submitted && q.expl) html += `<div class="expl-box ${state.showExpl ? "show" : ""}"><div class="expl-title">Hướng dẫn giải</div><p>${q.expl}</p></div>`;
+    html += `</article>`;
+  });
+
+  document.getElementById("examContainer").innerHTML = html || `<div class="q-card" style="text-align:center;color:var(--muted);">Không có câu hỏi phù hợp với bộ lọc.</div>`;
+  renderSidebar(sc); renderResultBanner(sc);
+}
+
+function renderSidebar(sc) {
+  let done = 0;
+  state.p1.forEach(q => { if (state.ansP1[q.uid]) done++; });
+  state.p2.forEach(q => { const m = state.ansP2[q.uid] || {}; if (TF_KEYS.some(k => typeof m[k] === "boolean")) done++; });
+  state.p3.forEach(q => { if ((state.ansP3[q.uid] || "").trim()) done++; });
+  document.getElementById("progText").textContent = `${done} / 28`;
+  document.getElementById("progFill").style.width = `${Math.round((done / 28) * 100)}%`;
+
+  let nav = `<div class="nav-group-label">Phần I (18 câu)</div><div class="nav-grid">`;
+  state.p1.forEach((q, idx) => {
+    let cls = "nav-dot";
+    if (!state.submitted) { if (state.ansP1[q.uid]) cls += " done"; }
+    else cls += (state.ansP1[q.uid] === q.answer) ? " ok" : " bad";
+    nav += `<button class="${cls}" data-action="jump" data-uid="${q.uid}">${idx + 1}</button>`;
+  });
+  nav += `</div><div class="nav-group-label">Phần II (4 câu)</div><div class="nav-grid">`;
+  state.p2.forEach((q, idx) => {
+    let cls = "nav-dot";
+    if (!state.submitted) {
+      const m = state.ansP2[q.uid] || {};
+      if (TF_KEYS.every(k => typeof m[k] === "boolean")) cls += " done";
+      else if (TF_KEYS.some(k => typeof m[k] === "boolean")) cls += " part";
+    } else cls += " " + sc.p2Details[idx].status;
+    nav += `<button class="${cls}" data-action="jump" data-uid="${q.uid}">${idx + 1}</button>`;
+  });
+  nav += `</div><div class="nav-group-label">Phần III (6 câu)</div><div class="nav-grid">`;
+  state.p3.forEach((q, idx) => {
+    let cls = "nav-dot";
+    if (!state.submitted) { if ((state.ansP3[q.uid] || "").trim()) cls += " done"; }
+    else cls += sc.p3Details[idx].ok ? " ok" : " bad";
+    nav += `<button class="${cls}" data-action="jump" data-uid="${q.uid}">${idx + 1}</button>`;
+  });
+  nav += `</div>`;
+  document.getElementById("navContainer").innerHTML = nav;
+  document.getElementById("btnTopSubmit").classList.toggle("hidden", state.submitted);
+  document.getElementById("btnSideSubmit").classList.toggle("hidden", state.submitted);
+  document.getElementById("filterBar").classList.toggle("show", state.submitted);
+  document.getElementById("navLegend").innerHTML = state.submitted
+    ? `<span><i class="leg-dot" style="background:var(--success)"></i> Đúng</span><span><i class="leg-dot" style="background:var(--warn)"></i> Đúng 1 phần</span><span><i class="leg-dot" style="background:var(--danger)"></i> Sai/Chưa làm</span>`
+    : `<span><i class="leg-dot" style="background:var(--bg);border:1px solid var(--border)"></i> Chưa làm</span><span><i class="leg-dot" style="background:var(--primary)"></i> Đã trả lời</span>`;
+}
+
+function renderResultBanner(sc) {
+  const b = document.getElementById("resultBanner");
+  b.classList.toggle("show", state.submitted);
+  if (!state.submitted || !sc) return;
+  document.getElementById("resScore10").textContent = fmtNum(sc.total, 2);
+  document.getElementById("resRawMeta").textContent = `${fmtNum(sc.total, 2)} / 10,00 điểm chuẩn Bộ GD&ĐT`;
+  document.getElementById("resultStats").innerHTML = `
+    <div class="stat-box"><div class="stat-label">Phần I (4,50 đ)</div><div class="stat-val">${sc.p1Right}/18 (${fmtNum(sc.p1Pts, 2)} đ)</div></div>
+    <div class="stat-box"><div class="stat-label">Phần II (4,00 đ)</div><div class="stat-val">${sc.p2SubRight}/16 ý (${fmtNum(sc.p2Pts, 2)} đ)</div></div>
+    <div class="stat-box"><div class="stat-label">Phần III (1,50 đ)</div><div class="stat-val">${sc.p3Right}/6 (${fmtNum(sc.p3Pts, 2)} đ)</div></div>`;
+  let qk = `<h4>Bảng đáp án nhanh Phần I</h4><div class="key-row">`;
+  state.p1.forEach((q, idx) => { qk += `<span class="key-chip ${state.ansP1[q.uid] === q.answer ? "ok" : "bad"}" data-action="jump" data-uid="${q.uid}">${idx + 1}.${q.answer}</span>`; });
+  qk += `</div><h4>Bảng đáp án nhanh Phần II</h4><div class="key-row">`;
+  state.p2.forEach((q, idx) => { qk += `<span class="key-chip ${sc.p2Details[idx].status}" data-action="jump" data-uid="${q.uid}">C${idx + 1}: ${TF_KEYS.map(k => q.answer[k] ? "Đ" : "S").join("")}</span>`; });
+  qk += `</div><h4>Bảng đáp án nhanh Phần III</h4><div class="key-row">`;
+  state.p3.forEach((q, idx) => { qk += `<span class="key-chip ${sc.p3Details[idx].ok ? "ok" : "bad"}" data-action="jump" data-uid="${q.uid}">C${idx + 1}: ${q.answer}</span>`; });
+  qk += `</div>`;
+  document.getElementById("quickKey").innerHTML = qk;
+}
+
+document.addEventListener("input", (e) => {
+  const el = e.target.closest("[data-action='input-p3']");
+  if (!el || state.submitted) return;
+  state.ansP3[el.dataset.uid] = el.value;
+  saveState();
+  // Update sidebar progress without wiping input focus
+  let done = 0;
+  state.p1.forEach(q => { if (state.ansP1[q.uid]) done++; });
+  state.p2.forEach(q => { const m = state.ansP2[q.uid] || {}; if (TF_KEYS.some(k => typeof m[k] === "boolean")) done++; });
+  state.p3.forEach(q => { if ((state.ansP3[q.uid] || "").trim()) done++; });
+  document.getElementById("progText").textContent = `${done} / 28`;
+  document.getElementById("progFill").style.width = `${Math.round((done / 28) * 100)}%`;
+  const dot = document.querySelector(`.nav-dot[data-uid="${el.dataset.uid}"]`);
+  if (dot) dot.classList.toggle("done", !!el.value.trim());
+});
+
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-action]");
+  if (!el) return;
+  const act = el.dataset.action;
+  if (act === "pick-p1" && !state.submitted) { state.ansP1[el.dataset.uid] = el.dataset.val; saveState(); renderAll(); }
+  else if (act === "pick-p2" && !state.submitted) {
+    if (!state.ansP2[el.dataset.uid]) state.ansP2[el.dataset.uid] = {};
+    state.ansP2[el.dataset.uid][el.dataset.key] = (el.dataset.val === "true"); saveState(); renderAll();
+  } else if (act === "jump") {
+    const t = document.getElementById("card_" + el.dataset.uid);
+    if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+  } else if (act === "open-submit") {
+    let u1 = 0, u2 = 0, u3 = 0;
+    state.p1.forEach(q => { if (!state.ansP1[q.uid]) u1++; });
+    state.p2.forEach(q => { const m = state.ansP2[q.uid] || {}; if (TF_KEYS.some(k => typeof m[k] !== "boolean")) u2++; });
+    state.p3.forEach(q => { if (!(state.ansP3[q.uid] || "").trim()) u3++; });
+    document.getElementById("submitModalText").textContent = (u1 + u2 + u3) > 0
+      ? `Bạn còn ${u1} câu Phần I, ${u2} câu Phần II và ${u3} câu Phần III chưa hoàn thành hết. Bạn vẫn muốn nộp bài ngay?`
+      : "Bạn đã hoàn thành toàn bộ 28 câu hỏi. Xác nhận nộp bài để xem điểm và lời giải chi tiết?";
+    document.getElementById("submitModal").classList.add("show");
+  } else if (act === "close-modal") { document.getElementById("submitModal").classList.remove("show"); }
+  else if (act === "confirm-submit") {
+    document.getElementById("submitModal").classList.remove("show");
+    state.submitted = true; state.showExpl = true; state.filter = "all"; saveState(); renderAll();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else if (act === "new-exam") { buildExam(); renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  else if (act === "toggle-all-expl") { state.showExpl = !state.showExpl; saveState(); renderAll(); }
+  else if (act === "filter") {
+    state.filter = el.dataset.filter;
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === state.filter));
+    renderAll();
+  } else if (act === "toggle-theme") {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+    try { localStorage.setItem("azota_theme", isDark ? "light" : "dark"); } catch (e) {}
+  }
+});
+
+(function init() {
+  try { if (localStorage.getItem("azota_theme") === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}
+  if (!loadState()) buildExam();
+  renderAll();
+})();
+</script>
+</body>
+</html>
