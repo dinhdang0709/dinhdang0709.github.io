@@ -466,7 +466,7 @@ html.dark .btn-outline-emerald {
       <!-- Center Navigation Pill -->
       <nav class="pill-box hidden md:inline-flex" aria-label="Điều hướng chính">
         <button type="button" class="nav-pill-btn active" data-tab="home" onclick="switchSectionTab('home')">Trang chủ</button>
-        <button type="button" class="nav-pill-btn" data-tab="projects" onclick="switchSectionTab('projects')">Kho Code HTML</button>
+        
       </nav>
 
       <!-- Mobile Menu Button -->
@@ -481,7 +481,7 @@ html.dark .btn-outline-emerald {
     <div id="mobile-nav-drawer" class="hidden md:hidden px-4 pb-4 pt-1 border-t border-emerald-900/10 bg-white/95 dark:bg-emerald-950/95">
       <div class="flex flex-col gap-2">
         <button type="button" class="btn-outline-emerald w-full justify-start" onclick="switchSectionTab('home')">🏠 Trang chủ</button>
-        <button type="button" class="btn-outline-emerald w-full justify-start" onclick="switchSectionTab('projects')">💻 Kho Code HTML</button>
+        
         <button type="button" class="btn-outline-emerald w-full justify-start" onclick="toggleDarkMode()">🌓 Đổi chế độ Sáng / Tối</button>
       </div>
     </div>
@@ -490,79 +490,16 @@ html.dark .btn-outline-emerald {
   <!-- Main Content Container -->
   <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-12">
 
-    <!-- TWO-COLUMN HERO SHOWCASE -->
-    <section id="hero-showcase-section" class="reveal-item">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-
-        <!-- Left Hero Card (5 Columns) -->
-        <div class="studio-card hero-Left-Card lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
-          <div>
-            <div class="badge-emerald mb-4">
-              <span>⚡</span>
-              <span>VĐĐ HtmlCode Studio • Nền Tảng Lưu Trữ & Chia Sẻ Code HTML5</span>
-            </div>
-
-            <p class="text-xs font-extrabold tracking-widest uppercase mb-2" style="color: var(--green-dark);">
-              MASTER HTML5 REPOSITORY • ZERO-MAINTENANCE
-            </p>
-
-            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-3">
-              HỘP CÔNG CỤ <br>DỰ ÁN WEB Tác Chiến
-            </h1>
-
-            <div class="w-12 h-1 rounded-full mb-3" style="background: var(--green-primary);"></div>
-
-
-            
-          </div>
-
-
-          
-        </div>
-
-        <!-- Right Featured Showcase Card (7 Columns) -->
-        <div class="lg:col-span-7 flex flex-col justify-between">
-          <div class="studio-card hero-Right-Card p-6 sm:p-8 flex-1 flex flex-col justify-center">
-            <div>
-              <div class="flex flex-wrap items-center gap-2 mb-4">
-                <span class="badge-emerald">
-                  <span class="pulse-dot"></span>
-                  🌿 TRÌNH QUẢN LÝ & CHẠY THỬ 1-FILE HTML5
-                </span>
-                <span class="text-xs font-semibold opacity-75">• Lưu trữ & Chia sẻ trực tuyến</span>
-              </div>
-
-              <h2 class="text-2xl sm:text-3xl font-extrabold leading-snug mb-3">
-                KHÔNG GIAN LƯU TRỮ, CHẠY THỬ TRỰC TIẾP & CHIA SẺ FILE CODE HTML CỦA BẠN
-              </h2>
-
-              <p class="text-sm opacity-85 leading-relaxed">
-                Không gian trình diễn và chạy thử trực tiếp các dự án mã nguồn <code>.html</code> ngay trên trình duyệt với giao diện xanh lá – trắng hiện đại, tốc độ phản hồi tức thì và tương thích mượt mà trên mọi thiết bị.
-              </p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
+    
 <section id="studio-projects-section" class="mt-10 space-y-6">
   <div class="flex flex-wrap items-center justify-between gap-4">
     <div>
-      <span class="badge-emerald">📚 KHO BÀI TẬP & MINI GAME HTML5</span>
-      <h2 class="text-2xl font-extrabold mt-2">Danh Sách Bài Tập & Tệp HTML Tương Tác</h2>
+      
+      
     </div>
   </div>
   <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-    <div class="studio-card p-6 flex flex-col justify-between gap-4">
-      <div>
-        <span class="badge-emerald">🎮 Mini Game Trắc Nghiệm</span>
-        <h3 class="text-xl font-extrabold mt-3 mb-2">JET JET – Vượt Bão Về Nhà</h3>
-        <p class="text-sm opacity-80 leading-relaxed">Trò chơi trắc nghiệm 10 câu hỏi về mạng lưới giao thông đường bộ TP.HCM (4.044 km, cao tốc, vành đai, quốc lộ, hầm Thủ Thiêm, cầu Phú Mỹ, cầu Sài Gòn 2) với hiệu ứng xe SH &amp; xe Mui Trần vượt chướng ngại vật về đích tại Cổng Chùa.</p>
-      </div>
-      <div class="flex flex-wrap gap-2 pt-2">
-        <a href="jet-jet-vuot-bao-ve-nha.html" target="_blank" class="btn-emerald py-2 px-4 text-sm font-bold inline-flex items-center gap-2">▶ Mở chơi trực tiếp</a><button type="button" onclick="downloadHtmlFile('jet-jet-vuot-bao-ve-nha.html', 'jet-jet-vuot-bao-ve-nha.html')" class="btn-emerald py-2 px-4 text-sm font-bold inline-flex items-center gap-2">⬇ Tải về .html</button>
-      </div>
-    </div><div class="studio-card p-6 flex flex-col justify-between gap-4"><div><span class="badge-emerald">📄 Bài tập HTML</span><h3 class="text-xl font-extrabold mt-3 mb-2">Thành Tựu Thành Phố HCM 2021–2026</h3><p class="text-sm opacity-80 leading-relaxed">Trang trình bày các thành tựu nổi bật của Thành phố Hồ Chí Minh giai đoạn 2021–2026.</p></div><div class="flex flex-wrap gap-2 pt-2"><a href="thanh-tuu-thanh-pho-hcm-2021-2026.html" target="_blank" class="btn-emerald py-2 px-4 text-sm font-bold inline-flex items-center gap-2">▶ Mở trang ngay</a><button type="button" onclick="downloadHtmlFile('thanh-tuu-thanh-pho-hcm-2021-2026.html', 'thanh-tuu-thanh-pho-hcm-2021-2026.html')" class="btn-emerald py-2 px-4 text-sm font-bold inline-flex items-center gap-2">⬇ Tải về .html</button></div></div>
+    
   </div>
 
 </section>
@@ -580,7 +517,7 @@ async function downloadHtmlFile(url, filename){try{const res=await fetch(url);if
       </div>
       <div class="flex items-center gap-4">
         <button type="button" class="underline cursor-pointer bg-transparent border-0" onclick="switchSectionTab('home')">Trang chủ</button>
-        <button type="button" class="underline cursor-pointer bg-transparent border-0" onclick="switchSectionTab('projects')">Kho Code HTML</button>
+        
       </div>
     </div>
   </footer>
