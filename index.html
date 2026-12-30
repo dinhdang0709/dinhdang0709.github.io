@@ -210,7 +210,7 @@ html.dark .nav-pill-btn:hover {
   color: var(--green-primary);
 }
 
-.nav-pill-btn.active {
+#mobile-nav-drawer .btn-outline-emerald.active { background: var(--green-dark); color: #FFFFFF; border-color: var(--green-dark); } .nav-pill-btn.active {
   background: var(--green-dark);
   color: #FFFFFF;
   box-shadow: 0 4px 12px rgba(22, 101, 52, 0.25);
@@ -464,8 +464,8 @@ html.dark .btn-outline-emerald {
       </div>
 
       <!-- Center Navigation Pill -->
-      <nav class="pill-box hidden md:inline-flex" aria-label="Điều hướng chính">
-        <button type="button" class="nav-pill-btn active" data-tab="home" onclick="switchSectionTab('home')">Trang chủ</button>
+      <nav class="pill-box hidden md:inline-flex flex-wrap justify-center gap-1" aria-label="Lọc theo môn học"><button type="button" class="nav-pill-btn" data-category="toan" onclick="filterExamCategory('toan')">Toán 12</button><button type="button" class="nav-pill-btn" data-category="thpt" onclick="filterExamCategory('thpt')">Đề thi THPT</button><button type="button" class="nav-pill-btn" data-category="vatli" onclick="filterExamCategory('vatli')">Vật lí 12</button><button type="button" class="nav-pill-btn" data-category="anh" onclick="filterExamCategory('anh')">Tiếng Anh 12</button></nav><nav class="pill-box hidden md:inline-flex" aria-label="Điều hướng chính">
+        <button type="button" class="nav-pill-btn active" data-tab="home" data-category="all" onclick="switchSectionTab('home')">Trang chủ</button>
         
       </nav>
 
@@ -480,7 +480,7 @@ html.dark .btn-outline-emerald {
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-nav-drawer" class="hidden md:hidden px-4 pb-4 pt-1 border-t border-emerald-900/10 bg-white/95 dark:bg-emerald-950/95">
       <div class="flex flex-col gap-2">
-        <button type="button" class="btn-outline-emerald w-full justify-start" onclick="switchSectionTab('home')">🏠 Trang chủ</button>
+        <button type="button" class="btn-outline-emerald w-full justify-start active" data-tab="home" data-category="all" onclick="switchSectionTab('home')">🏠 Trang chủ</button> <button type="button" class="btn-outline-emerald w-full justify-start" data-category="toan" onclick="filterExamCategory('toan')">📐 Toán 12</button> <button type="button" class="btn-outline-emerald w-full justify-start" data-category="thpt" onclick="filterExamCategory('thpt')">🎓 Đề thi THPT</button> <button type="button" class="btn-outline-emerald w-full justify-start" data-category="vatli" onclick="filterExamCategory('vatli')">⚡ Vật lí 12</button> <button type="button" class="btn-outline-emerald w-full justify-start" data-category="anh" onclick="filterExamCategory('anh')">🇬🇧 Tiếng Anh 12</button>
         
         <button type="button" class="btn-outline-emerald w-full justify-start" onclick="toggleDarkMode()">🌓 Đổi chế độ Sáng / Tối</button>
       </div>
@@ -504,7 +504,7 @@ html.dark .btn-outline-emerald {
 
 </section>
 <script>
-async function downloadHtmlFile(url, filename){try{const res=await fetch(url);if(!res.ok)throw new Error('HTTP '+res.status);const blob=await res.blob();const blobUrl=URL.createObjectURL(blob);const a=document.createElement('a');a.href=blobUrl;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(blobUrl),1000);}catch(err){const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();}} (async function loadHtmlFilesFromGitHub(){const grid=document.getElementById('projects-grid');if(!grid)return;try{const res=await fetch('https://api.'+'github'+'.com/repos/dinhdang0709/dinhdang0709.github.io/contents');if(!res.ok)return;const items=await res.json();if(!Array.isArray(items))return;const existing=new Set(Array.from(grid.querySelectorAll('a[href]')).map(a=>decodeURIComponent(a.getAttribute('href')||'').toLowerCase()));items.filter(item=>item.type==='file'&&/\.html?$/i.test(item.name)&&item.name.toLowerCase()!=='index.html').forEach(item=>{if(existing.has(item.name.toLowerCase()))return;const card=document.createElement('div');card.className='studio-card p-6 flex flex-col justify-between gap-4';const title=item.name.replace(/\.(html|htm)$/i,'').replace(/[-_]+/g,' ');card.innerHTML='<div><h3 class="text-xl font-extrabold mt-3 mb-2"></h3><p class="text-sm opacity-80 leading-relaxed">Tệp HTML tự động tải từ repository dinhdang0709/dinhdang0709.github.io.</p></div><div class="flex flex-wrap gap-2 pt-2"><button type="button" class="btn-outline-emerald py-2 px-4 text-sm font-bold inline-flex items-center gap-2" data-action="sandbox">📝 Làm bài</button></div>';card.querySelector('h3').textContent=title;card.querySelector('[data-action="sandbox"]').addEventListener('click',()=>openExamInSandbox(item.name));grid.appendChild(card);});}catch(e){console.error(e);}})();
+async function downloadHtmlFile(url, filename){try{const res=await fetch(url);if(!res.ok)throw new Error('HTTP '+res.status);const blob=await res.blob();const blobUrl=URL.createObjectURL(blob);const a=document.createElement('a');a.href=blobUrl;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(blobUrl),1000);}catch(err){const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();}} window.__loadedExamFiles=[];window.__activeExamCategory='all';function normalizeExamName(n){return String(n||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');}function matchesExamCategory(name,cat){if(!cat||cat==='all')return true;const raw=String(name||'').toLowerCase();const norm=normalizeExamName(name);const map={toan:['toan','math','giai-tich','giai tich','hinh-hoc','hinh hoc'],thpt:['thpt','de-thi','de thi','tot-nghiep','tot nghiep','minh-hoa','minh hoa'],vatli:['vat-li','vat-ly','vat li','vat ly','vatli','vatly','v_t_l','vl12','li-12','ly-12','li 12','ly 12','phys'],anh:['tieng-anh','tieng anh','anh-12','anh 12','english','ta12','t_a','eng']};const keys=map[cat];if(!keys)return true;return keys.some(k=>raw.includes(k)||norm.includes(k));}window.renderExamFiles=function(cat){const grid=document.getElementById('projects-grid');if(!grid)return;const files=Array.isArray(window.__loadedExamFiles)?window.__loadedExamFiles:[];const filtered=files.filter(item=>matchesExamCategory(item.name,cat));grid.innerHTML='';if(!filtered.length){const empty=document.createElement('div');empty.className='col-span-full text-center py-12 text-base font-semibold opacity-75';empty.textContent='Chưa có đề nào trong mục này.';grid.appendChild(empty);return;}filtered.forEach(item=>{const card=document.createElement('div');card.className='studio-card p-6 flex flex-col justify-between gap-4';const title=item.name.replace(/\.(html|htm)$/i,'').replace(/[-_]+/g,' ');card.innerHTML='<div><h3 class="text-xl font-extrabold mt-3 mb-2"></h3><p class="text-sm opacity-80 leading-relaxed">Tệp HTML tự động tải từ repository dinhdang0709/dinhdang0709.github.io.</p></div><div class="flex flex-wrap gap-2 pt-2"><button type="button" class="btn-outline-emerald py-2 px-4 text-sm font-bold inline-flex items-center gap-2" data-action="sandbox">📝 Làm bài</button></div>';card.querySelector('h3').textContent=title;card.querySelector('[data-action="sandbox"]').addEventListener('click',()=>openExamInSandbox(item.name));grid.appendChild(card);});};window.filterExamCategory=function(cat){const target=cat||'all';window.__activeExamCategory=target;document.querySelectorAll('.nav-pill-btn[data-category], #mobile-nav-drawer button[data-category]').forEach(btn=>{btn.classList.toggle('active',btn.dataset.category===target);});window.renderExamFiles(target);const drawer=document.getElementById('mobile-nav-drawer');if(drawer&&!drawer.classList.contains('hidden'))drawer.classList.add('hidden');};(async function loadHtmlFilesFromGitHub(){const grid=document.getElementById('projects-grid');if(!grid)return;try{const res=await fetch('https://api.'+'github'+'.com/repos/dinhdang0709/dinhdang0709.github.io/contents');if(!res.ok)return;const items=await res.json();if(!Array.isArray(items))return;window.__loadedExamFiles=items.filter(item=>item.type==='file'&&/\.html?$/i.test(item.name)&&item.name.toLowerCase()!=='index.html');window.renderExamFiles(window.__activeExamCategory);}catch(e){console.error(e);}})();
 </script>
     
   </main>
@@ -627,7 +627,7 @@ function fallbackCopy(text, label) {
   document.body.removeChild(ta);
 }
 
-function switchSectionTab(tabName) {
+function switchSectionTab(tabName) { if (tabName === 'home' && typeof window.filterExamCategory === 'function') { window.filterExamCategory('all'); }
   appState.activeTab = tabName;
   document.querySelectorAll('.nav-pill-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.tab === tabName);
